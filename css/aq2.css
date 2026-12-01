@@ -309,3 +309,5 @@ body.has-ann .sh{top:44px}body.has-ann.aq-fixed{padding-top:116px}html:has(body.
 @media (min-width:1001px){.dband-in{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.dband .btn{padding-left:19px;padding-right:19px}}
 /* Live Demos panel: centred under the header and never wider than the screen; same 12px gap under the button as the other menus */
 @media (min-width:981px){.sh-item.sh-wide{position:static}.sh-wide>.sh-panel.c4{top:calc(100% - 7px);left:50%;right:auto;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));min-width:0}}
+/* pop-up viewer: the demo box sits above its backdrop, so scrolling and clicks reach the demo and "Open full demo" */
+.lb-box{position:relative;z-index:1}
