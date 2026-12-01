@@ -1,22 +1,34 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://assetquant.ai/</loc></url>
-  
-  
-  
-  
-  <url><loc>https://assetquant.ai/real-estate-analytics.html</loc></url><url><loc>https://assetquant.ai/privacy.html</loc></url>
+  <url><loc>https://assetquant.ai/insights/</loc></url>
+  <url><loc>https://assetquant.ai/insights/dpdp-penalties-explained.html</loc></url>
+  <url><loc>https://assetquant.ai/insights/dpdp-for-healthcare.html</loc></url>
+  <url><loc>https://assetquant.ai/insights/dpdp-13-may-2027-checklist.html</loc></url>
+  <url><loc>https://assetquant.ai/banks-fintech.html</loc></url>
+  <url><loc>https://assetquant.ai/private-equity-reporting.html</loc></url>
+  <url><loc>https://assetquant.ai/real-estate.html</loc></url>
+  <url><loc>https://assetquant.ai/workflow-automation.html</loc></url>
+  <url><loc>https://assetquant.ai/data-analytics.html</loc></url>
+  <url><loc>https://assetquant.ai/consulting.html</loc></url>
+  <url><loc>https://assetquant.ai/dpdp.html</loc></url>
+  <url><loc>https://assetquant.ai/dpdp-check/</loc></url>
+  <url><loc>https://assetquant.ai/aqua/kyc.html</loc></url>
+  <url><loc>https://assetquant.ai/aqua/</loc></url>
+  <url><loc>https://assetquant.ai/privacy.html</loc></url>
   <url><loc>https://assetquant.ai/terms.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/channel-performance.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/comps-workbench.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/conversational-automation.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/document-review-workbench.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/market-explorer.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/strategy-decision-room.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/performance-cockpit.html</loc></url>
   <url><loc>https://assetquant.ai/demos/mining-drone-intelligence.html</loc></url>
   <url><loc>https://assetquant.ai/demos/payments-exception-analytics.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/performance-cockpit.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/quarterly-supplement-automation.html</loc></url>
   <url><loc>https://assetquant.ai/demos/reporting-pipeline.html</loc></url>
-  <url><loc>https://assetquant.ai/demos/strategy-decision-room.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/quarterly-supplement-automation.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/conversational-automation.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/document-review-workbench.html</loc></url>
   <url><loc>https://assetquant.ai/demos/underwriting-workbench.html</loc></url>
-<url><loc>https://assetquant.ai/aqua/</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq></url><url><loc>https://assetquant.ai/aqua/kyc.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq></url><url><loc>https://assetquant.ai/aqua/demos.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq></url></urlset>
+  <url><loc>https://assetquant.ai/demos/market-explorer.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/comps-workbench.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/channel-performance.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/aqua-kyc-flow.html</loc></url>
+  <url><loc>https://assetquant.ai/demos/aqua-payments-flow.html</loc></url>
+</urlset>

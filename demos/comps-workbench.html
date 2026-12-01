@@ -101,8 +101,8 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <div class="aq-demo-disclosure" role="note"><strong>Illustrative demonstration · Synthetic data</strong><span>Organisations, transactions, documents, figures and outcomes shown here are fictional or modelled for demonstration purposes. No client, bank or confidential data is used. Results are illustrative, not actual client outcomes or professional advice.</span></div>
 
 <div class="topbar"><div class="wrap">
-  <a class="brand brand-lockup" href="../index.html#capabilities" aria-label="AssetQuant home"><img src="../assets/logo-approved-aq.png" alt="AQ"><span class="brand-wordmark">AssetQuant</span></a>
-  <a class="back" href="../index.html#capabilities">← Back to AssetQuant</a>
+  <a class="brand brand-lockup" href="../index.html#demos" aria-label="AssetQuant home"><img src="../assets/logo-approved-aq.png" alt="AQ"><span class="brand-wordmark">AssetQuant</span></a>
+  <a class="back" href="../index.html#demos">← Back to AssetQuant</a>
 </div></div>
 
 <div class="wrap">
@@ -262,5 +262,5 @@ $("reset").addEventListener("click", ()=>{ COMPS.forEach(c=>c.inc=true); renderA
 renderAll();
 </script>
 <script>if(new URLSearchParams(location.search).get("embed")==="1"||/^aq-embed/.test(window.name)){document.documentElement.classList.add("aq-embed");}</script>
-</body>
+<script>if(window.self!==window.top){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var u=a.getAttribute("href");if(/^(\.\.\/|\/|https?:\/\/(www\.)?assetquant\.ai)/.test(u))a.target="_top"},true)}</script><p class="aq-copy" style="margin:28px auto 22px;padding:0 20px;max-width:1200px;font:12.5px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#55627a;text-align:center">© 2026 AssetQuant Analytics LLP. All rights reserved. Illustrative demonstration on synthetic data; not to be copied or reused without written permission.</p></body>
 </html>

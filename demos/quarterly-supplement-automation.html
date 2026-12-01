@@ -202,6 +202,7 @@ tbody tr:last-child td{border-bottom:none}
 .toast{margin-top:10px;font-size:12.5px;color:var(--teal);font-weight:700}
 @media(prefers-reduced-motion:reduce){.fld.filled{animation:none}.stages span.active i{animation:none}}
 
+#run.nudge{animation:aqnudge .9s ease 2}@keyframes aqnudge{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{box-shadow:0 0 0 6px rgba(37,99,235,.35)}}@media (prefers-reduced-motion:reduce){#run.nudge{animation:none;outline:3px solid #2563eb}}
 </style>
 
 <style>.aq-demo-disclosure{max-width:1140px;margin:16px auto 0;padding:11px 16px;border:1px solid #c9daf0;background:#f3f8ff;color:#405b80;border-radius:8px;font:12px/1.5 Arial,sans-serif;display:flex;gap:10px;align-items:flex-start}.aq-demo-disclosure strong{color:#071b54;white-space:nowrap}.aq-demo-disclosure span{flex:1}@media(max-width:700px){.aq-demo-disclosure{margin:12px 14px 0;display:block}.aq-demo-disclosure strong{display:block;margin-bottom:3px;white-space:normal}}</style>
@@ -219,8 +220,8 @@ tbody tr:last-child td{border-bottom:none}
 <div class="aq-demo-disclosure" role="note"><strong>Illustrative demonstration · Synthetic data</strong><span>Organisations, transactions, documents, figures and outcomes shown here are fictional or modelled for demonstration purposes. No client, bank or confidential data is used. Results are illustrative, not actual client outcomes or professional advice.</span></div>
 
 <div class="topbar"><div class="wrap">
-  <a class="brand brand-lockup" href="../index.html#capabilities" aria-label="AssetQuant home"><img src="../assets/logo-approved-aq.png" alt="AQ"><span class="brand-wordmark">AssetQuant</span></a>
-  <a class="back" href="../index.html#capabilities">← Back to AssetQuant</a>
+  <a class="brand brand-lockup" href="../index.html#demos" aria-label="AssetQuant home"><img src="../assets/logo-approved-aq.png" alt="AQ"><span class="brand-wordmark">AssetQuant</span></a>
+  <a class="back" href="../index.html#demos">← Back to AssetQuant</a>
 </div></div>
 <div class="wrap">
   <header class="head">
@@ -588,6 +589,7 @@ $("doc").addEventListener("click",e=>{
   const r=e.target.closest("[data-res]"); if(r){resolved.add(r.dataset.res);renderAll();return;}
   const ab=e.target.closest("#approve"); if(ab){ if(ab.disabled) return; approved=true;renderAll();return;}
   const f=e.target.closest(".fld"); if(f&&populated){selected=f.dataset.f;document.querySelectorAll("#doc .fld").forEach(x=>x.classList.toggle("sel",x===f));renderProv();}
+  else if(f){const r=$("run");if(r){r.classList.remove("nudge");void r.offsetWidth;r.classList.add("nudge");r.scrollIntoView({block:"nearest",behavior:"smooth"});}}
 });
 $("doc").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const f=e.target.closest(".fld");if(f&&populated){e.preventDefault();selected=f.dataset.f;document.querySelectorAll("#doc .fld").forEach(x=>x.classList.toggle("sel",x===f));renderProv();}});
 $("run").addEventListener("click",run);
@@ -597,5 +599,5 @@ renderAll();
 
 </script>
 <script>if(new URLSearchParams(location.search).get("embed")==="1"||/^aq-embed/.test(window.name)){document.documentElement.classList.add("aq-embed");}</script>
-</body>
+<script>if(window.self!==window.top){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var u=a.getAttribute("href");if(/^(\.\.\/|\/|https?:\/\/(www\.)?assetquant\.ai)/.test(u))a.target="_top"},true)}</script><p class="aq-copy" style="margin:28px auto 22px;padding:0 20px;max-width:1200px;font:12.5px/1.5 Inter,Segoe UI,Arial,sans-serif;color:#55627a;text-align:center">© 2026 AssetQuant Analytics LLP. All rights reserved. Illustrative demonstration on synthetic data; not to be copied or reused without written permission.</p></body>
 </html>
