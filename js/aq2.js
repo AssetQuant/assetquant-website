@@ -51,13 +51,13 @@ function aqCount(ev){try{if(window.goatcounter&&window.goatcounter.count)window.
   /* ---- homepage gallery: filters and lightbox ---- */
   const gal=$('#gallery');if(gal){const cards=$$('.gcard',gal),lb=$('#lightbox'),fr=$('iframe',lb),title=$('#ds-title'),url=$('.url',lb),openA=$('.lb-open',lb);
     $$('.filters button',gal.parentElement).forEach(b=>b.addEventListener('click',()=>{$$('.filters button',gal.parentElement).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const k=b.dataset.f;cards.forEach(c=>{c.hidden=!(k==='all'||(c.dataset.secs||'').split(' ').includes(k))})}));
-    const openDemo=slug=>{const c=cards.find(x=>x.dataset.demo===slug);if(!c)return;title.textContent=c.dataset.title;url.textContent='assetquant.ai/demos/'+slug;openA.href='demos/'+slug+'.html';fr.src='demos/'+slug+'.html';lb.classList.add('open');document.body.classList.add('modal-open')};
-    const close=()=>{lb.classList.remove('open');document.body.classList.remove('modal-open');fr.removeAttribute('src')};
+    let openedAt=0,lastFocus=null;const openDemo=slug=>{const c=cards.find(x=>x.dataset.demo===slug);if(!c)return;openedAt=Date.now();lastFocus=document.activeElement;title.textContent=c.dataset.title;url.textContent='assetquant.ai/demos/'+slug;openA.href='demos/'+slug+'.html';fr.src='demos/'+slug+'.html';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');const cb=lb.querySelector('.lb-x,[data-close]:not(.lb-backdrop)');if(cb)setTimeout(()=>cb.focus({preventScroll:true}),50)};
+    const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');fr.removeAttribute('src');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
     cards.forEach(c=>c.addEventListener('click',()=>openDemo(c.dataset.demo)));
-    $$('[data-close]',lb).forEach(b=>b.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+    $$('[data-close]',lb).forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('lb-backdrop')&&Date.now()-openedAt<1000)return;close()}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
     window.AQ_STAGE_SELECT=openDemo;
     $$('.sh-dd[data-stage]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sh&&sh.classList.remove('open');document.body.style.overflow='';$('#demos')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>openDemo(a.dataset.stage),250)}));
-    const fromHash=()=>{if(location.hash.startsWith('#demo=')){const s=location.hash.slice(6);setTimeout(()=>openDemo(s),300)}};fromHash();addEventListener('hashchange',fromHash)}
+    const fromHash=()=>{if(location.hash.startsWith('#demo=')){const s=location.hash.slice(6);const g=$('#demos');if(g)scrollTo({top:g.getBoundingClientRect().top+scrollY-90,behavior:'instant'});setTimeout(()=>openDemo(s),300)}};fromHash();addEventListener('hashchange',fromHash)}
   /* ---- embedded DPDP tool: height, scroll and navigation messages ---- */
   const f=$('#dpdp-frame');if(f){addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow||!e.data||e.data.source!=='aq-dpdp')return;const d=e.data;
       if(d.type==='height'&&d.h>200)f.style.height=d.h+'px';
@@ -93,4 +93,4 @@ document.querySelectorAll('[data-stepper]').forEach(st=>{const nodes=[...st.quer
   tick();setInterval(tick,1000)})();
 
 /* ---- count checklist downloads and free-check starts ---- */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(/DPDP-Readiness-Checklist\.pdf$/.test(h))aqCount('checklist-download');else if(/dpdp\.html#dpdp-tool$/.test(h))aqCount('free-check-start')});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(/DPDP-Readiness-Checklist\.pdf$/.test(h))aqCount('checklist-download');else if(/(dpdp-check\/(index\.html)?|dpdp\.html#dpdp-tool)$/.test(h))aqCount('free-check-start')});

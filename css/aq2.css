@@ -301,3 +301,11 @@ body.has-ann .sh{top:44px}body.has-ann.aq-fixed{padding-top:116px}html:has(body.
 /* countdown digits size to their tile, so three-digit days never spill out */
 .cd-tiles div{container-type:inline-size;min-width:0}
 .cd-tiles b{font-size:clamp(22px,46cqi,52px);white-space:nowrap}
+
+/* ---- fixes, 1 December 2026 (with Vaibhav) ---- */
+/* footer: the logo sits beside the name */
+.sf a.sf-brand{display:flex;align-items:center;gap:10px;padding:0}
+/* homepage DPDP band: all three buttons fit on one row on laptop screens */
+@media (min-width:1001px){.dband-in{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.dband .btn{padding-left:19px;padding-right:19px}}
+/* Live Demos panel: centred under the header and never wider than the screen; same 12px gap under the button as the other menus */
+@media (min-width:981px){.sh-item.sh-wide{position:static}.sh-wide>.sh-panel.c4{top:calc(100% - 7px);left:50%;right:auto;transform:translateX(-50%);width:min(980px,calc(100vw - 32px));min-width:0}}
